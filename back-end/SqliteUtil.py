@@ -60,7 +60,7 @@ createTables()
 def getJobList():
     tableName = 't_job'
 
-    sql = "select id, name from %s order by id desc" % (tableName)
+    sql = "select id, name from %s order by id asc" % (tableName)
     print(sql)
 
     cursor.execute(sql)
