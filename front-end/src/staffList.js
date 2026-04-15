@@ -53,7 +53,7 @@ class StaffList extends React.Component {
         width: 80,
         render: (staff) => (
             <Popover placement="right" content={this.showPopoverInfo(staff)} >
-                {staff.name + '***'}
+                {staff.name}
             </Popover>
         ),
     }, {
@@ -263,12 +263,12 @@ class StaffList extends React.Component {
                         {this.state.mJobs.map((item) => <Select.Option value={item.id} key={item.id + ''}>{item.id > 0 ? item.name : '所有职位'}</Select.Option>)}
                     </Select>
                     <Input placeholder="地址" item="address" prefix={<Icon type="home" style={styles.prefixIcon} />} style={styles.searchItem} onChange={this.handleTextChange} />
-                    <Input placeholder="性名" item="name" prefix={<Icon type="user" style={styles.prefixIcon} />} style={styles.searchItem} onChange={this.handleTextChange} />
+                    <Input placeholder="姓名" item="name" prefix={<Icon type="user" style={styles.prefixIcon} />} style={styles.searchItem} onChange={this.handleTextChange} />
                     <Input placeholder="电话" item="phone" prefix={<Icon type="mobile" style={styles.prefixIcon} />} style={styles.searchItem} onChange={this.handleTextChange} />
                     {this.state.smallSize && <br />}
                     <Input placeholder="QQ" item="qq" prefix={<Icon type="qq" style={styles.prefixIcon} />} style={styles.searchItem} onChange={this.handleTextChange} />
                     <Input placeholder="微信" item="wechat" prefix={<Icon type="wechat" style={styles.prefixIcon} />} style={styles.searchItem} onChange={this.handleTextChange} />
-                    <Button type="primary" icon="search">搜索</Button>
+                    <Button type="primary" icon="search" onClick={this.handleSearch}>搜索</Button>
                     <Button type="primary" icon="plus" onClick={() => this.showUpdateDialog()} style={{ float: 'right', marginTop: 4 }}>添加</Button>
                 </div>
 

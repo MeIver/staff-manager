@@ -19,7 +19,7 @@ export default function(state = initialState, action) {
         case 'get_jobs_success': {
             var data = action.payload;
             data.map((item, index) => {
-                item.index = String.fromCharCode(65 + index);
+                item.index = index + 1;
                 return item;
             });
             return {...state, loading:false, jobs:data, message:''}
